@@ -788,7 +788,7 @@
 
 	hMoment.fn.iWeekYear = function (input) {
 		var year = iWeekOfYear(this, this.localeData()._week.dow, this.localeData()._week.doy).year
-		return input == null ? year : this.add(input - year, 'y')
+		return input == null ? year : this.add(input - year, 'iYear')
 	}
 
 	hMoment.fn.add = function (val, units) {

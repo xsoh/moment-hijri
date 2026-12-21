@@ -496,6 +496,20 @@ describe('moment', function() {
     })
   })
 
+  describe('#iWeekYear', function() {
+    it('should set Hijri week year using Hijri years rather than Gregorian years', function() {
+      var m = moment('1445/12/20', 'iYYYY/iM/iD')
+      m.iWeekYear(1446)
+      m.iWeekYear().should.be.equal(1446)
+      m.iYear().should.be.equal(1446)
+
+      var m2 = moment('1445/1/15', 'iYYYY/iM/iD')
+      m2.iWeekYear(1455)
+      m2.iWeekYear().should.be.equal(1455)
+      m2.iMonth().should.be.equal(0)
+    })
+  })
+
   describe('#iDaysInMonth', function() {
     it('should return Hijri days in Month', function() {
       var m = moment('1981-08-17', 'YYYY-MM-DD')
